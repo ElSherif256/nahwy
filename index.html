@@ -1,1275 +1,454 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة نَحْوِي - لاختبارات النحو والصرف</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Amiri & Cairo -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            navy: '#0F172A',
-                            deepNavy: '#0B1120',
-                            gold: '#D97706',
-                            lightGold: '#F59E0B',
-                            amberSoft: '#FFFBEB',
-                            slateAccent: '#334155',
-                        }
-                    },
-                    fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                        amiri: ['Amiri', 'serif'],
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار النحو والصرف التفاعلي — من بين السطور</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            serif: ['Amiri', 'serif'],
+          },
+          colors: {
+            obsidian: '#0b0f17',
+            slateCard: '#121826',
+            slateElevated: '#1a2336',
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
             }
+          }
         }
-    </script>
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-        }
-        .font-quran {
-            font-family: 'Amiri', serif;
-        }
-        .gold-gradient {
-            background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #b45309 100%);
-        }
-        .navy-gradient {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-        }
-        .card-shadow {
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0b0f17;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .arabic-verse {
+      font-family: 'Amiri', serif;
+      line-height: 2.1;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-amber-200 selection:text-amber-900">
+<body class="min-h-screen bg-obsidian text-slate-100 selection:bg-amber-500/30 selection:text-amber-200">
+  <!-- Ambient Background Glow -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="absolute -top-32 right-1/4 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/4 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
+  </div>
 
-    <!-- Header Navigation -->
-    <header class="bg-brand-navy text-white border-b-4 border-brand-gold sticky top-0 z-50 shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3 space-x-reverse cursor-pointer" onclick="navigateTo('home')">
-                <div class="w-12 h-12 rounded-xl gold-gradient flex items-center justify-center text-white text-2xl font-bold font-quran shadow-lg overflow-hidden border border-amber-300/30">
-                    <img src="logo.jpg" alt="نَحْوِي" class="w-full h-full object-cover" onerror="this.onerror=null; this.parentElement.innerHTML='نْ';">
-                </div>
-                <div>
-                    <h1 class="text-2xl font-black tracking-wide font-quran text-amber-400">نَحْوِي</h1>
-                    <p class="text-xs text-slate-300">إعداد: <span class="text-amber-300 font-semibold">كاتو ومصطفى الجوهري</span></p>
-                </div>
-            </div>
-
-            <div class="flex items-center space-x-3 space-x-reverse">
-                <button onclick="navigateTo('student-portal')" class="px-3 py-2 sm:px-4 sm:py-2 rounded-lg text-sm font-semibold text-slate-200 hover:text-white hover:bg-slate-800 transition">
-                    <i class="fa-solid fa-graduation-cap ml-1 text-amber-400"></i> القائمة العامة
-                </button>
-                <button onclick="openTeacherAuthModal()" class="px-3 py-2 sm:px-4 sm:py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-sm font-bold shadow-md hover:shadow-lg transition flex items-center">
-                    <i class="fa-solid fa-user-tie ml-1.5"></i> لوحة المعلم
-                </button>
-            </div>
+  <!-- Main Container -->
+  <div id="app" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <!-- Header -->
+    <header class="rounded-3xl bg-slateCard/90 border border-slate-800/90 shadow-2xl p-5 sm:p-8 mb-6 backdrop-blur-md">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-semibold mb-3">
+            <span>✦</span>
+            <span>النحو والصرف النظري — أسئلة دقيقة من بين السطور</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-snug">
+            الاختبار التفاعلي الشامل في النحو والصرف
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+            اختبر تمكنك من المسائل النحوية والصرفية الدقيقة في ٣٠ سؤال اختيار من متعدد، و١٠ أسئلة صح وخطأ، وسؤال مقالي تحليلي مع شروحات فورية من المقرر.
+          </p>
         </div>
+
+        <!-- Quick Stats / Controls -->
+        <div class="flex flex-wrap items-center gap-3 self-start lg:self-center">
+          <button
+            id="toggleRevealModeBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl bg-slateElevated hover:bg-slate-700/80 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer"
+            title="إظهار الإجابات والشروحات فورًا أو إخفاؤها حتى الإجابة"
+          >
+            <span id="revealModeIcon">👁️</span>
+            <span id="revealModeLabel">إخفاء الإجابات قبل الحل</span>
+          </button>
+
+          <button
+            id="restartQuizBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer"
+          >
+            <span>↻</span>
+            <span>إعادة الاختبار</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Score & Progress Bar -->
+      <div class="mt-6 pt-6 border-t border-slate-800/80">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm font-semibold">
+            <span class="px-3 py-1.5 rounded-xl bg-slateElevated text-slate-200 border border-slate-700/70">
+              الدرجة الموضوعية: <strong id="scoreDisplay" class="text-amber-400">0</strong> / <strong id="maxScoreDisplay">40</strong>
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+              صحيح: <strong id="correctCountDisplay">0</strong>
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-rose-500/10 text-rose-300 border border-rose-500/25">
+              خطأ: <strong id="wrongCountDisplay">0</strong>
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-sky-500/10 text-sky-300 border border-sky-500/25">
+              المُجاب عنها: <strong id="answeredCountDisplay">0</strong> / <strong id="totalQuestionsCountDisplay">41</strong>
+            </span>
+          </div>
+
+          <div class="text-xs sm:text-sm font-bold text-amber-300" id="progressPercentText">
+            نسبة التقدم: 0%
+          </div>
+        </div>
+
+        <div class="w-full h-3 rounded-full bg-slate-800/90 overflow-hidden p-0.5 border border-slate-700/60">
+          <div id="progressBarFill" class="h-full rounded-full bg-gradient-to-l from-amber-400 via-amber-500 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
     </header>
 
-    <!-- Main Content Container -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        
-        <!-- PAGE 1: HOME -->
-        <section id="page-home" class="space-y-8">
-            <div class="navy-gradient text-white rounded-2xl p-6 sm:p-10 border border-slate-700 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="max-w-2xl relative z-10">
-                    <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full text-xs font-semibold mb-3">
-                        ✨ منصة الاختبارات التفاعلية المتقدمة
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight font-quran">
-                        أتقِن علوم النحو والصرف بثقة وسهولة
-                    </h2>
-                    <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-                        مرحباً بك في منصة <strong class="text-amber-400">نَحْوِي</strong>، المصممة خصيصاً لمساعدتك على تقييم مستواك وتطوير مهاراتك الإعرابية والصرفية مع ميزة تلميحات الذكاء الاصطناعي الذكية.
-                    </p>
-                    <div class="mt-6 flex flex-wrap gap-4 items-center">
-                        <div class="bg-slate-800/80 px-4 py-2 rounded-lg border border-slate-700 text-xs text-slate-300">
-                            👨‍🏫 بإشراف: <span class="text-white font-bold">أ. كاتو & أ. مصطفى الجوهري</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="relative z-10 flex-shrink-0">
-                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl gold-gradient p-1.5 shadow-2xl border-2 border-amber-400/40 flex items-center justify-center text-white text-6xl font-bold font-quran">
-                        <img src="logo.jpg" alt="شعار نحوي" class="w-full h-full object-cover rounded-xl shadow-inner" onerror="this.onerror=null; this.parentElement.innerHTML='نَحْوِي';">
-                    </div>
-                </div>
-            </div>
+    <!-- Section Navigation Tabs -->
+    <nav aria-label="أقسام الاختبار" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-6">
+      <button
+        type="button"
+        data-tab="all"
+        class="tab-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-amber-500 text-slate-950 border-amber-400 shadow-lg shadow-amber-500/15"
+      >
+        <span>الاختبار الكامل</span>
+        <span class="px-2 py-0.5 rounded-lg bg-slate-950/20 text-xs">41</span>
+      </button>
 
-            <div id="student-identity-card" class="bg-white rounded-xl p-5 border border-slate-200 card-shadow flex flex-col md:flex-row justify-between items-md-center gap-4">
-                <div class="flex items-center space-x-4 space-x-reverse">
-                    <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-brand-navy text-xl font-bold">
-                        <i class="fa-solid fa-user-graduate"></i>
-                    </div>
-                    <div>
-                        <div class="flex items-center space-x-2 space-x-reverse">
-                            <span class="text-xs text-slate-500">حساب الطالب النشط:</span>
-                            <span id="display-student-name" class="font-bold text-slate-800 text-base">زائر جديد</span>
-                            <button onclick="promptChangeStudentName()" class="text-xs text-amber-600 hover:underline mr-2"><i class="fa-solid fa-pen"></i> تغيير الاسم</button>
-                        </div>
-                        <p class="text-xs text-slate-500 mt-0.5">
-                            <i class="fa-solid fa-laptop-code ml-1"></i> مُعرِّف الجهاز المربوط: <span id="display-device-id" class="font-mono text-slate-600">---</span>
-                        </p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-3">
-                    <button onclick="showStudentHistoryModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs sm:text-sm font-semibold transition">
-                        <i class="fa-solid fa-clock-rotate-left ml-1 text-slate-500"></i> سجل درجاتي وأخطائي
-                    </button>
-                </div>
-            </div>
+      <button
+        type="button"
+        data-tab="mcq"
+        class="tab-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-slateCard text-slate-200 border-slate-800 hover:border-amber-500/40"
+      >
+        <span>الاختيار من متعدد</span>
+        <span class="px-2 py-0.5 rounded-lg bg-slateElevated text-amber-300 text-xs">30</span>
+      </button>
 
-            <div>
-                <div class="flex items-center justify-between mb-6">
-                    <div>
-                        <h3 class="text-xl font-bold text-slate-800 font-quran">الاختبارات المتاحة</h3>
-                        <p class="text-xs text-slate-500">اختر الاختبار للبدء فوراً وتحدي قدراتك النحوية والصرفية</p>
-                    </div>
-                    <span id="quiz-count-badge" class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full">
-                        0 اختبارات
-                    </span>
-                </div>
-                <div id="public-quiz-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            </div>
-        </section>
+      <button
+        type="button"
+        data-tab="tf"
+        class="tab-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-slateCard text-slate-200 border-slate-800 hover:border-amber-500/40"
+      >
+        <span>صح وخطأ</span>
+        <span class="px-2 py-0.5 rounded-lg bg-slateElevated text-amber-300 text-xs">10</span>
+      </button>
 
-        <!-- PAGE 2: QUIZ -->
-        <section id="page-quiz" class="hidden max-w-3xl mx-auto space-y-6">
-            <div class="bg-white rounded-xl p-5 border border-slate-200 card-shadow flex items-center justify-between">
-                <div>
-                    <button onclick="confirmExitQuiz()" class="text-xs text-slate-500 hover:text-slate-800 font-semibold mb-2 block">
-                        <i class="fa-solid fa-arrow-right ml-1"></i> الخروج من الاختبار
-                    </button>
-                    <h2 id="active-quiz-title" class="text-xl font-extrabold text-brand-navy font-quran">عنوان الاختبار</h2>
-                    <p id="active-quiz-desc" class="text-xs text-slate-500 mt-1">وصف الاختبار</p>
-                </div>
-                <div class="text-left">
-                    <span class="text-xs font-semibold text-slate-400 block">السؤال</span>
-                    <span id="quiz-progress-text" class="text-lg font-bold text-amber-600">1 / 5</span>
-                </div>
-            </div>
-            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
-                <div id="quiz-progress-bar" class="gold-gradient h-full w-0 transition-all duration-300"></div>
-            </div>
-            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 card-shadow space-y-6">
-                <div>
-                    <span class="inline-block px-3 py-1 bg-slate-100 text-slate-600 rounded-md text-xs font-semibold mb-2">
-                        سؤال في <span id="question-category">النحو والصرف</span>
-                    </span>
-                    <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed font-quran">نص السؤال...</h3>
-                </div>
-                <div class="border-t border-slate-100 pt-4">
-                    <button onclick="toggleAIHint()" class="px-3.5 py-2 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 rounded-lg text-xs font-bold transition flex items-center space-x-2 space-x-reverse">
-                        <i class="fa-solid fa-wand-magic-sparkles text-amber-600"></i>
-                        <span>💡 طلب تلميح الذكاء الاصطناعي (AI Hint)</span>
-                    </button>
-                    <div id="ai-hint-box" class="hidden mt-3 p-4 bg-amber-50/70 border-r-4 border-amber-500 rounded-lg text-xs text-amber-900 leading-relaxed transition">
-                        <div class="font-bold mb-1 text-amber-800 flex items-center">
-                            <i class="fa-solid fa-robot ml-1.5"></i> تلميح النحوي الذكي:
-                        </div>
-                        <p id="ai-hint-content">نص التلميح...</p>
-                    </div>
-                </div>
-                <div id="options-container" class="space-y-3 pt-2"></div>
-                <div id="feedback-panel" class="hidden p-4 rounded-xl border space-y-2">
-                    <div class="flex items-center font-bold text-sm" id="feedback-status"></div>
-                    <p id="feedback-explanation" class="text-xs leading-relaxed"></p>
-                    <div class="pt-2 flex justify-end">
-                        <button id="next-question-btn" onclick="nextQuestion()" class="px-5 py-2 bg-brand-navy hover:bg-slate-800 text-white text-xs sm:text-sm font-bold rounded-lg shadow transition">
-                            السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <button
+        type="button"
+        data-tab="essay"
+        class="tab-btn px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition border flex items-center justify-between gap-2 cursor-pointer bg-slateCard text-slate-200 border-slate-800 hover:border-amber-500/40"
+      >
+        <span>السؤال المقالي</span>
+        <span class="px-2 py-0.5 rounded-lg bg-slateElevated text-amber-300 text-xs">1</span>
+      </button>
+    </nav>
 
-        <!-- PAGE 3: RESULT -->
-        <section id="page-result" class="hidden max-w-2xl mx-auto space-y-6">
-            <div class="bg-white rounded-2xl p-8 border border-slate-200 card-shadow text-center space-y-6">
-                <div class="w-20 h-20 gold-gradient rounded-full mx-auto flex items-center justify-center text-white text-4xl shadow-xl">
-                    <i class="fa-solid fa-trophy"></i>
-                </div>
-                <div>
-                    <h2 class="text-2xl font-bold text-brand-navy font-quran">أحسنت! أتممت الاختبار بنجاح</h2>
-                    <p class="text-xs text-slate-500 mt-1">تم إضافتها لسجل نتاجاتك المربوط بذاكرة الجهاز</p>
-                </div>
-                <div class="bg-slate-50 rounded-xl p-6 border border-slate-200 grid grid-cols-3 gap-4">
-                    <div>
-                        <span class="text-xs text-slate-500 block">الدرجة النهائية</span>
-                        <span id="result-score" class="text-2xl font-black text-amber-600">0 / 0</span>
-                    </div>
-                    <div>
-                        <span class="text-xs text-slate-500 block">النسبة المئوية</span>
-                        <span id="result-percentage" class="text-2xl font-black text-brand-navy">0%</span>
-                    </div>
-                    <div>
-                        <span class="text-xs text-slate-500 block">التقييم</span>
-                        <span id="result-grade" class="text-sm font-bold text-emerald-600 block mt-2">ممتاز</span>
-                    </div>
-                </div>
-                <div class="text-right space-y-3">
-                    <h4 class="font-bold text-slate-800 text-sm border-b pb-2">تفاصيل الإجابات والأخطاء:</h4>
-                    <div id="results-breakdown-list" class="space-y-3 max-h-80 overflow-y-auto custom-scrollbar pl-1"></div>
-                </div>
-                <div class="flex flex-wrap gap-3 justify-center pt-4">
-                    <button onclick="navigateTo('student-portal')" class="px-5 py-2.5 bg-brand-navy hover:bg-slate-800 text-white rounded-lg text-xs sm:text-sm font-bold transition">
-                        <i class="fa-solid fa-house ml-1"></i> العودة للقائمة الرئيسية
-                    </button>
-                    <button onclick="showStudentHistoryModal()" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-xs sm:text-sm font-bold transition">
-                        <i class="fa-solid fa-chart-line ml-1"></i> عرض كافة درجاتي
-                    </button>
-                </div>
-            </div>
-        </section>
+    <!-- Filter & View Toolbar -->
+    <div id="filterToolbar" class="flex flex-wrap items-center justify-between gap-3 mb-6 px-4 py-3 rounded-2xl bg-slateCard/70 border border-slate-800/80">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs sm:text-sm text-slate-400 font-semibold">تصفية الأسئلة:</span>
+        <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 cursor-pointer">الكل</button>
+        <button type="button" data-filter="unanswered" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slateElevated text-slate-300 border border-slate-700 hover:border-amber-500/40 cursor-pointer">غير المُجاب عنها</button>
+        <button type="button" data-filter="incorrect" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slateElevated text-slate-300 border border-slate-700 hover:border-rose-500/40 cursor-pointer">المخطأ فيها</button>
+        <button type="button" data-filter="correct" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slateElevated text-slate-300 border border-slate-700 hover:border-emerald-500/40 cursor-pointer">الصحيحة</button>
+      </div>
 
-        <!-- PAGE 4: TEACHER DASHBOARD -->
-        <section id="page-teacher" class="hidden space-y-6">
-            <div class="bg-brand-navy text-white rounded-xl p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-lg border-b-4 border-amber-500">
-                <div>
-                    <span class="px-2.5 py-0.5 bg-amber-500/20 text-amber-300 text-xs rounded border border-amber-500/30 font-semibold">
-                        🔒 لوحة التحكم والإدارة
-                    </span>
-                    <h2 class="text-2xl font-bold font-quran text-amber-400 mt-1">مرحباً بالمعلم: <span id="admin-teacher-name">أستاذ</span></h2>
-                    <p class="text-xs text-slate-300">إدارة الاختبارات، التعديل، الحذف، والاطلاع على نتائج ومحاولات الطلاب</p>
-                </div>
-                <div class="flex items-center space-x-2 space-x-reverse">
-                    <button onclick="openQuizModal()" class="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-900 rounded-lg text-xs sm:text-sm font-bold shadow transition flex items-center">
-                        <i class="fa-solid fa-plus-circle ml-1.5"></i> إنشاء اختبار جديد
-                    </button>
-                    <button onclick="logoutTeacher()" class="px-3 py-2.5 bg-slate-800 hover:bg-red-900/50 text-slate-300 hover:text-red-300 rounded-lg text-xs font-semibold transition">
-                        <i class="fa-solid fa-right-from-bracket ml-1"></i> خروج
-                    </button>
-                </div>
-            </div>
-            <div class="flex border-b border-slate-200 bg-white rounded-t-xl px-4 pt-2">
-                <button id="tab-btn-quizzes" onclick="switchTeacherTab('quizzes')" class="px-4 py-3 font-bold text-xs sm:text-sm border-b-2 border-amber-500 text-amber-600 flex items-center">
-                    <i class="fa-solid fa-book-bookmark ml-2"></i> إدارة الاختبارات (<span id="teacher-quiz-count">0</span>)
-                </button>
-                <button id="tab-btn-students" onclick="switchTeacherTab('students')" class="px-4 py-3 font-bold text-xs sm:text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center">
-                    <i class="fa-solid fa-users ml-2"></i> سجل أداء الطلاب (<span id="teacher-student-count">0</span>)
-                </button>
-            </div>
-            <div id="teacher-tab-quizzes" class="space-y-4">
-                <div id="teacher-quizzes-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            </div>
-            <div id="teacher-tab-students" class="hidden bg-white rounded-xl border border-slate-200 card-shadow overflow-hidden">
-                <div class="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
-                    <h3 class="font-bold text-slate-800 text-sm">سجل المحاولات المكتملة للطلاب</h3>
-                    <button onclick="clearAllStudentRecords()" class="text-xs text-red-600 hover:text-red-800 font-semibold">
-                        <i class="fa-solid fa-trash ml-1"></i> مسح كافة السجلات
-                    </button>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-right text-xs sm:text-sm">
-                        <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
-                            <tr>
-                                <th class="p-3">اسم الطالب</th>
-                                <th class="p-3">الاختبار</th>
-                                <th class="p-3">الدرجة</th>
-                                <th class="p-3">معرف الجهاز</th>
-                                <th class="p-3">التاريخ</th>
-                                <th class="p-3">الأخطاء</th>
-                            </tr>
-                        </thead>
-                        <tbody id="student-results-tbody" class="divide-y divide-slate-100"></tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-brand-navy text-slate-400 text-xs py-6 border-t border-slate-800 mt-12">
-        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
-            <p class="font-quran text-base text-amber-400">منصة نَحْوِي لاختبارات النحو والصرف</p>
-            <p>جميع الحقوق محفوظة © <span id="current-year"></span> | إعداد وتطوير: <strong class="text-slate-200">كاتو ومصطفى الجوهري</strong></p>
-        </div>
-    </footer>
-
-    <!-- MODALS -->
-    <div id="modal-teacher-auth" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 card-shadow border border-slate-100 space-y-4">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h3 class="font-extrabold text-brand-navy text-lg flex items-center">
-                    <i class="fa-solid fa-lock text-amber-500 ml-2"></i> دخول لوحة المعلم / Admin
-                </h3>
-                <button onclick="closeModal('modal-teacher-auth')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <form onsubmit="handleTeacherLogin(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">اسم المعلم</label>
-                    <input type="text" id="auth-teacher-name" required placeholder="أدخل اسمك المعلم..." class="w-full px-3.5 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-amber-500 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">رمز المرور الخاص (Passcode)</label>
-                    <input type="password" id="auth-passcode" required placeholder="أدخل رمز المرور..." class="w-full px-3.5 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-amber-500 outline-none">
-                </div>
-                <button type="submit" class="w-full py-2.5 gold-gradient text-white rounded-lg font-bold text-sm shadow hover:opacity-95 transition">
-                    تسجيل الدخول
-                </button>
-            </form>
-        </div>
+      <button
+        id="showSummaryBtn"
+        type="button"
+        class="px-4 py-2 rounded-xl bg-gradient-to-l from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold shadow-md shadow-amber-500/15 transition cursor-pointer"
+      >
+        عرض تقرير النتيجة النهائية 📊
+      </button>
     </div>
 
-    <div id="modal-quiz-editor" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-3xl w-full p-6 card-shadow border border-slate-100 space-y-5 my-8 max-h-[90vh] flex flex-col">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h3 id="quiz-editor-modal-title" class="font-extrabold text-brand-navy text-lg">إنشاء اختبار جديد</h3>
-                <button onclick="closeModal('modal-quiz-editor')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <div class="space-y-4 overflow-y-auto custom-scrollbar flex-grow pl-1 pr-1">
-                <input type="hidden" id="editor-quiz-id">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">عنوان الاختبار</label>
-                        <input type="text" id="editor-quiz-title" placeholder="مثال: اختبار الفاعل" class="w-full px-3 py-2 border rounded-lg text-xs sm:text-sm outline-none focus:ring-2 focus:ring-amber-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">التصنيف الرئيسي</label>
-                        <select id="editor-quiz-category" class="w-full px-3 py-2 border rounded-lg text-xs sm:text-sm outline-none focus:ring-2 focus:ring-amber-500">
-                            <option value="النحو">النحو</option>
-                            <option value="الصرف">الصرف</option>
-                            <option value="شامل نحو وصرف">شامل نحو وصرف</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">وصف مقتضب للاختبار</label>
-                    <input type="text" id="editor-quiz-desc" placeholder="وصف الاختبار..." class="w-full px-3 py-2 border rounded-lg text-xs sm:text-sm outline-none focus:ring-2 focus:ring-amber-500">
-                </div>
-                <div class="border-t pt-4 flex justify-between items-center">
-                    <h4 class="font-bold text-slate-800 text-sm">أسئلة الاختبار</h4>
-                    <button type="button" onclick="addQuestionEditorBlock()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition">
-                        <i class="fa-solid fa-plus ml-1"></i> إضافة سؤال جديد
-                    </button>
-                </div>
-                <div id="editor-questions-container" class="space-y-6"></div>
-            </div>
-            <div class="border-t pt-3 flex justify-end space-x-2 space-x-reverse">
-                <button onclick="closeModal('modal-quiz-editor')" class="px-4 py-2 bg-slate-100 text-slate-600 rounded-lg text-xs font-semibold">إلغاء</button>
-                <button onclick="saveQuizFromEditor()" class="px-5 py-2 gold-gradient text-white rounded-lg text-xs font-bold shadow">حفظ الاختبار</button>
-            </div>
+    <!-- Summary Report Modal / Section -->
+    <section id="summarySection" class="hidden mb-8 rounded-3xl bg-gradient-to-br from-slateCard via-slateElevated to-slateCard border border-amber-400/40 shadow-2xl p-6 sm:p-8 animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-700/70">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold mb-2">تقرير الأداء والنتيجة</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">ملخص نتيجتك في الاختبار</h2>
         </div>
+        <button
+          id="closeSummaryBtn"
+          type="button"
+          class="self-start sm:self-center px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold border border-slate-600 cursor-pointer"
+        >
+          العودة للأسئلة ✕
+        </button>
+      </div>
+
+      <div id="summaryContent" class="mt-6"></div>
+    </section>
+
+    <!-- Questions Container -->
+    <main id="questionsContainer" class="space-y-5"></main>
+
+    <!-- Bottom Finish Bar -->
+    <div class="mt-10 rounded-3xl bg-slateCard/90 border border-slate-800 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="text-lg font-bold text-white">هل أتممت إجاباتك؟</h3>
+        <p class="text-slate-400 text-xs sm:text-sm mt-1">يمكنك مراجعة تقريرك التفصيلي حسب القسم أو إعادة بدء الاختبار في أي وقت.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+        <button
+          id="bottomSummaryBtn"
+          type="button"
+          class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer"
+        >
+          اعتماد وعرض النتيجة النهائية
+        </button>
+      </div>
     </div>
-
-    <div id="modal-student-history" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 card-shadow border border-slate-100 space-y-4 max-h-[85vh] flex flex-col">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h3 class="font-extrabold text-brand-navy text-lg flex items-center">
-                    <i class="fa-solid fa-clock-rotate-left text-amber-500 ml-2"></i> سجل درجات الطالب والأخطاء
-                </h3>
-                <button onclick="closeModal('modal-student-history')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <div id="student-history-content" class="overflow-y-auto custom-scrollbar flex-grow space-y-4"></div>
-        </div>
-    </div>
-
-    <div id="toast" class="fixed bottom-5 left-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl z-50 text-xs font-semibold hidden flex items-center space-x-2 space-x-reverse border border-slate-700">
-        <i id="toast-icon" class="fa-solid fa-circle-info text-amber-400"></i>
-        <span id="toast-message">رسالة التنبيه</span>
-    </div>
-
-    <!-- MAIN JAVASCRIPT APP LOGIC -->
-    <script>
-        // الاختبار الجديد المحدد من قبل المعلم
-        const DEFAULT_QUIZZES = [
-            {
-                id: "quiz-nahw-new-1",
-                title: "اختبار أحكام بناء وإعراب الفعل المضارع",
-                category: "شامل نحو وصرف",
-                description: "اختبار شامل حول بناء وإعراب الفعل المضارع، نون التوكيد، نون النسوة، وعلامات البناء المختلفة.",
-                createdBy: "كاتو ومصطفى الجوهري",
-                createdAt: "2026-10-23",
-                questions: [
-                    {
-                        id: "q1",
-                        questionText: "قال تعالى: (وَتَاللَّهِ لَأَكِيدَنَّ أَصْنَامَكُم بَعْدَ أَن تُوَلُّوا مُدْبِرِينَ). ميز علامة بناء (لأكيدن):",
-                        aiHint: "انظر إلى آخر الفعل المضارع المتصل بنون التوكيد المباشرة.",
-                        explanation: "الفعل المضارع يبنى على الفتح إذا اتصلت به نون التوكيد اتصالاً مباشراً.",
-                        options: [
-                            { text: "حذف النون", isCorrect: false },
-                            { text: "الفتح", isCorrect: true },
-                            { text: "الضم", isCorrect: false },
-                            { text: "السكون", isCorrect: false }
-                        ]
-                    },
-                    {
-                        id: "q2",
-                        questionText: "قال رسول الله -صلى الله عليه وسلم-: (والذي نفسي بيده لتأمُرُنَّ بالمعروفِ ولتنهَوُنَّ عن المنكرِ أو ليوشِكَنَّ اللهُ يبعثُ عليكم عذابًا منه ثمَّ تدعونه فلا يستجيبُ لكم). ميز علامة بناء الفعل المضارع الثالث (ليوشِكَنَّ):",
-                        aiHint: "لاحظ حركة الحرف الأخير قبل نون التوكيد.",
-                        explanation: "الفعل المضارع (ليوشِكَنَّ) مبني على الفتح لاتصاله بنون التوكيد.",
-                        options: [
-                            { text: "ثبوت النون", isCorrect: false },
-                            { text: "الضم", isCorrect: false },
-                            { text: "الفتح", isCorrect: true },
-                            { text: "السكون", isCorrect: false }
-                        ]
-                    },
-                    {
-                        id: "q3",
-                        questionText: "قال تعالى متحدثًا عن حق النساء في العفو عن جزء من المهر: (فَنِصْفُ مَا فَرَضْتُمْ إِلَّا أَن يَعْفُونَ أَوْ يَعْفُوَ الَّذِي بِيَدِهِ عُقْدَةُ النِّكَاحِ). ميز علامة بناء (يعفون):",
-                        aiHint: "هنا الفعل المضارع مسند إلى نون النسوة.",
-                        explanation: "الفعل المضارع إذا اتصلت به نون النسوة يبنى على السكون.",
-                        options: [
-                            { text: "الضم", isCorrect: false },
-                            { text: "الفتح", isCorrect: false },
-                            { text: "ثبوت النون", isCorrect: false },
-                            { text: "السكون", isCorrect: true }
-                        ]
-                    },
-                    {
-                        id: "q4",
-                        questionText: "قال الشاعر: ولا (تجعلنَّ) الحمد إلا لأهله / ولا تدع الإمساك بالعروة الوثقى. أعرب ما بين القوسين:",
-                        aiHint: "الفعل المضارع سبق بنهي واتصلت به نون التوكيد.",
-                        explanation: "مضارع مبني على الفتح لاتصاله بنون التوكيد في محل جزم.",
-                        options: [
-                            { text: "مضارع مرفوع بثبوت النون", isCorrect: false },
-                            { text: "مضارع مبني على الفتح", isCorrect: true },
-                            { text: "مضارع مبني على السكون", isCorrect: false },
-                            { text: "مضارع مجزوم بالسكون", isCorrect: false }
-                        ]
-                    },
-                    {
-                        id: "q5",
-                        questionText: "قال الشاعر: (لأستسهلنَّ) الصعب أو أدرك المنى / فما انقادت الآمال إلا لصابر. أعرب ما بين القوسين:",
-                        aiHint: "الفعل المضارع واقع في جواب القسم ومقترن بنون التوكيد.",
-                        explanation: "فعل مضارع مبني على الفتح لاتصاله بنون التوكيد.",
-                        options: [
-                            { text: "مضارع مجزوم بالسكون", isCorrect: false },
-                            { text: "مضارع مرفوع بالضمة المقدرة", isCorrect: false },
-                            { text: "مضارع مبني على الفتح", isCorrect: true },
-                            { text: "مضارع مبني على السكون", isCorrect: false }
-                        ]
-                    },
-                    {
-                        id: "q6",
-                        questionText: "قال أمير الشعراء في المرأة المصرية: الله أنبتهنَّ في طاعاته خير النبات / (يمشينَ) في سوق الثواب مساوماتٍ رابحات. أعرب ما بين القوسين:",
-                        aiHint: "الفعل هنا مسند إلى نون النسوة (يمشينَ).",
-                        explanation: "فعل مضارع مبني على السكون لاتصاله بنون النسوة.",
-                        options: [
-                            { text: "مضارع مرفوع بثبوت النون", isCorrect: false },
-                            { text: "مضارع مبني على السكون", isCorrect: true },
-                            { text: "مضارع مبني على الفتح", isCorrect: false },
-                            { text: "مضارع مرفوع بالضمة المقدرة", isCorrect: false }
-                        ]
-                    },
-                    {
-                        id: "q7",
-                        questionText: "قال تعالى: (وَقُل لِّلْمُؤْمِنَاتِ يَغْضُضْنَ مِنْ أَبْصَارِهِنَّ وَيَحْفَظْنَ فُرُوجَهُنَّ وَلَا (يُبْدِينَ) زِينَتَهُنَّ). ما بين القوسين مبني على:",
-                        aiHint: "الفعل (يبدين) مسند إلى نون النسوة.",
-                        explanation: "مبني على السكون لاتصاله بنون النسوة.",
-                        options: [
-                            { text: "الفتح؛ لاتصاله بنون التوكيد", isCorrect: false },
-                            { text: "الفتح؛ لاتصاله بنون النسوة", isCorrect: false },
-                            { text: "السكون؛ لاتصاله بنون النسوة", isCorrect: true },
-                            { text: "السكون؛ لأنه لم يتصل به ضمير رفع", isCorrect: false }
-                        ]
-                    },
-                    {
-                        id: "q8",
-                        questionText: "قال تعالى: (وَالْمُطَلَّقَاتُ (يَتَرَبَّصْنَ) بِأَنفُسِهِنَّ ثَلَاثَةَ قُرُوءٍ). إعراب الفعل بين القوسين:",
-                        aiHint: "الفعل المضارع اتصلت به نون النسوة.",
-                        explanation: "فعل مضارع مبني على السكون لاتصاله بنون النسوة.",
-                        options: [
-                            { text: "فعل مضارع مبني على السكون", isCorrect: true },
-                            { text: "فعل مضارع مبني على الفتح", isCorrect: false },
-                            { text: "فعل مضارع مجزوم بالسكون", isCorrect: false },
-                            { text: "فعل أمر مبني على السكون", isCorrect: false }
-                        ]
-                    },
-                    {
-                        id: "q9",
-                        questionText: "قال تعالى: (لَنُخْرِجَنَّكَ يَا شُعَيْبُ). نوع اللام في الآية السابقة:",
-                        aiHint: "اللام واقعة في جواب قسم محذوف.",
-                        explanation: "لام القسم.",
-                        options: [
-                            { text: "لام التعليل", isCorrect: false },
-                            { text: "لام الجحود", isCorrect: false },
-                            { text: "لام القسم", isCorrect: true },
-                            { text: "لام الأمر", isCorrect: false }
-                        ]
-                    },
-                    {
-                        id: "q10",
-                        questionText: "قال تعالى: (لَنُخْرِجَنَّكَ يَا شُعَيْبُ). نوع النون في الآية السابقة:",
-                        aiHint: "نون توكيد ثقيلة مشددة تؤكد الفعل.",
-                        explanation: "نون التوكيد الثقيلة.",
-                        options: [
-                            { text: "نون الوقاية", isCorrect: false },
-                            { text: "نون التوكيد الثقيلة", isCorrect: true },
-                            { text: "نون النسوة", isCorrect: false },
-                            { text: "نون التوكيد الخفيفة", isCorrect: false }
-                        ]
-                    },
-                    {
-                        id: "q11",
-                        questionText: "في قوله تعالى: (إلا أن يَعْفُونَ) الفعل المضارع:",
-                        aiHint: "الفعل هنا معرب أم مبني؟ لاحظ واو الجماعة أو نون النسوة.",
-                        explanation: "مبني على السكون لاتصاله بنون النسوة.",
-                        options: [
-                            { text: "معرب", isCorrect: false },
-                            { text: "مبني على السكون", isCorrect: true },
-                            { text: "مبني على الفتح", isCorrect: false }
-                        ]
-                    },
-                    {
-                        id: "q12",
-                        questionText: "في قوله تعالى: (ثم لتسألن يومئذ عن النعيم) .... الفعل المضارع:",
-                        aiHint: "هل اتصلت به نون توكيد مباشرة؟",
-                        explanation: "معرب (أو مبني لاتصاله بنون التوكيد حسب الإعراب التفصيلي، وهنا يعتبر مبنياً أو معرباً حسب الخيارات المتاحة للطلاب).",
-                        options: [
-                            { text: "معرب", isCorrect: false },
-                            { text: "مبني", isCorrect: true },
-                            { text: "مجزوم", isCorrect: false },
-                            { text: "منصوب", isCorrect: false }
-                        ]
-                    },
-                    {
-                        id: "q13",
-                        questionText: "يبني الفعل المضارع على ...... مع نون التوكيد المباشرة، وعلى ...... مع نون الإناث.",
-                        aiHint: "تذكر قاعدتي البناء للمضارع مع النونين.",
-                        explanation: "يبنى على الفتح مع نون التوكيد، وعلى السكون مع نون النسوة (الإناث).",
-                        options: [
-                            { text: "الفتح، الفتح", isCorrect: false },
-                            { text: "السكون، السكون", isCorrect: false },
-                            { text: "الفتح، السكون", isCorrect: true },
-                            { text: "السكون، الفتح", isCorrect: false }
-                        ]
-                    },
-                    {
-                        id: "q14",
-                        questionText: "مرفوع وعلامة رفعه ثبوت النون .......",
-                        aiHint: "من الأفعال الخمسة.",
-                        explanation: "يقومان (من الأفعال الخمسة مرفوع بثبوت النون).",
-                        options: [
-                            { text: "الولدان", isCorrect: false },
-                            { text: "يقومان", isCorrect: true },
-                            { text: "مسروران", isCorrect: false },
-                            { text: "محمدان", isCorrect: false },
-                            { text: "الأول والرابع", isCorrect: false }
-                        ]
-                    },
-                    {
-                        id: "q15",
-                        questionText: "الفعلان المضارعان في قوله تعالى: (لَتُبْلَوُنَّ في أموالكم وأنفسكم ولَتَسْمَعُنَّ من الذين أوتوا الكتاب من قبلكم) معربان لعدم مباشرة نون التوكيد، والفاصل في ..... الأول ..... وفي الثاني:",
-                        aiHint: "لاحظ الضمائر المحذوفة للتخفيف أو التقاء الساكين.",
-                        explanation: "مقدّر، مقدّر",
-                        options: [
-                            { text: "مباشر، مباشر", isCorrect: false },
-                            { text: "مقدّر، مقدّر", isCorrect: true },
-                            { text: "مباشر، مقدّر", isCorrect: false },
-                            { text: "مقدّر، مباشر", isCorrect: false }
-                        ]
-                    },
-                    {
-                        id: "q16",
-                        questionText: "الفعل المضارع (تَتَّبِعَانَّ) في قوله تعالى: (ولا تَتَّبِعَانَّ سبيل الذين لا يعلمون)",
-                        aiHint: "لاحظ اتصال الفعل بألف الاثنين ونون التوكيد.",
-                        explanation: "معرب (لأنه من الأفعال الخمسة واتصلت به نون التوكيد غير المباشرة أو بحسب الحالة النحوية).",
-                        options: [
-                            { text: "معرب", isCorrect: true },
-                            { text: "مبني على السكون", isCorrect: false },
-                            { text: "مبني على الفتح", isCorrect: false }
-                        ]
-                    }
-                ]
-            }
-        ];
-
-        let quizzes = [];
-        let studentResults = [];
-        let currentStudent = { name: "زائر جديد", deviceId: "" };
-        let activeQuiz = null;
-        let currentQuestionIndex = 0;
-        let userAnswersLog = [];
-        let teacherSession = null;
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const yrEl = document.getElementById('current-year');
-            if (yrEl) yrEl.textContent = new Date().getFullYear();
-            
-            initStudentIdentity();
-            loadAppData();
-            checkUrlForSharedExam();
-        });
-
-        function initStudentIdentity() {
-            let deviceId = localStorage.getItem('nahwi_device_id');
-            if (!deviceId) {
-                deviceId = 'DEV-' + Math.random().toString(36).substring(2, 9).toUpperCase();
-                localStorage.setItem('nahwi_device_id', deviceId);
-            }
-            currentStudent.deviceId = deviceId;
-            const devEl = document.getElementById('display-device-id');
-            if (devEl) devEl.textContent = deviceId;
-
-            const savedName = localStorage.getItem('nahwi_student_name');
-            if (savedName) {
-                currentStudent.name = savedName;
-            } else {
-                currentStudent.name = "طالب " + deviceId.substring(4, 8);
-                localStorage.setItem('nahwi_student_name', currentStudent.name);
-            }
-            const nameEl = document.getElementById('display-student-name');
-            if (nameEl) nameEl.textContent = currentStudent.name;
-        }
-
-        function promptChangeStudentName() {
-            const newName = prompt("أدخل اسمك الكريم للاختبارات:", currentStudent.name);
-            if (newName && newName.trim() !== "") {
-                currentStudent.name = newName.trim();
-                localStorage.setItem('nahwi_student_name', currentStudent.name);
-                const nameEl = document.getElementById('display-student-name');
-                if (nameEl) nameEl.textContent = currentStudent.name;
-                showToast("تم تحديث اسم الطالب بنجاح", "success");
-            }
-        }
-
-        function loadAppData() {
-            // تحديث الاختبارات فوراً بالقالب الجديد وحذف القديمة نهائياً
-            quizzes = DEFAULT_QUIZZES;
-            localStorage.setItem('nahwi_quizzes', JSON.stringify(quizzes));
-
-            const savedResults = localStorage.getItem('nahwi_student_results');
-            if (savedResults) {
-                try {
-                    studentResults = JSON.parse(savedResults);
-                } catch (e) {
-                    studentResults = [];
-                }
-            }
-            renderPublicQuizzes();
-        }
-
-        function saveAppData() {
-            localStorage.setItem('nahwi_quizzes', JSON.stringify(quizzes));
-            localStorage.setItem('nahwi_student_results', JSON.stringify(studentResults));
-        }
-
-        function checkUrlForSharedExam() {
-            try {
-                const urlParams = new URLSearchParams(window.location.search);
-                const encodedExam = urlParams.get('examData');
-                if (encodedExam) {
-                    const jsonString = decodeURIComponent(atob(encodedExam));
-                    const sharedQuiz = JSON.parse(jsonString);
-                    
-                    if (sharedQuiz && sharedQuiz.id) {
-                        const exists = quizzes.some(q => q.id === sharedQuiz.id);
-                        if (!exists) {
-                            quizzes.unshift(sharedQuiz);
-                            saveAppData();
-                        }
-                        setTimeout(() => {
-                            startQuiz(sharedQuiz.id);
-                        }, 300);
-                    }
-                }
-            } catch (err) {
-                console.error("خطأ آمن في قراءة الرابط:", err);
-            }
-        }
-
-        function generateShareableLink(quizId) {
-            const quiz = quizzes.find(q => q.id === quizId);
-            if (!quiz) return "";
-            try {
-                const jsonString = JSON.stringify(quiz);
-                const encodedData = btoa(encodeURIComponent(jsonString));
-                const cleanOrigin = window.location.origin + window.location.pathname;
-                return `${cleanOrigin}?examData=${encodedData}`;
-            } catch (err) {
-                return "";
-            }
-        }
-
-        function navigateTo(pageId) {
-            ['page-home', 'page-quiz', 'page-result', 'page-teacher'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.classList.add('hidden');
-            });
-
-            const target = document.getElementById('page-' + pageId);
-            if (target) {
-                target.classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-
-            if (pageId === 'home') {
-                renderPublicQuizzes();
-            } else if (pageId === 'teacher') {
-                if (!teacherSession) {
-                    navigateTo('home');
-                    openTeacherAuthModal();
-                } else {
-                    renderTeacherDashboard();
-                }
-            }
-        }
-
-        function renderPublicQuizzes() {
-            const grid = document.getElementById('public-quiz-grid');
-            const badge = document.getElementById('quiz-count-badge');
-            if (!grid) return;
-
-            grid.innerHTML = '';
-            if (badge) badge.textContent = `${quizzes.length} اختبارات`;
-
-            if (quizzes.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">لا توجد اختبارات متاحـة حالياً.</div>`;
-                return;
-            }
-
-            quizzes.forEach(quiz => {
-                const card = document.createElement('div');
-                card.className = "bg-white rounded-xl p-6 border border-slate-200 card-shadow hover:border-amber-400 transition flex flex-col justify-between space-y-4";
-                card.innerHTML = `
-                    <div>
-                        <div class="flex justify-between items-center mb-2">
-                            <span class="px-2.5 py-1 bg-amber-50 text-amber-800 rounded text-xs font-bold">${quiz.category || 'نحو وصرف'}</span>
-                            <span class="text-xs text-slate-400">${quiz.questions.length} سؤال</span>
-                        </div>
-                        <h4 class="font-bold text-brand-navy text-base font-quran">${quiz.title}</h4>
-                        <p class="text-xs text-slate-500 mt-1 line-clamp-2">${quiz.description || 'اختبار تفاعلي لقياس المهارات النحوية.'}</p>
-                    </div>
-                    <div class="border-t pt-4 flex items-center justify-between">
-                        <span class="text-xs text-slate-400">إعداد: ${quiz.createdBy || 'كاتو ومصطفى الجوهري'}</span>
-                        <button onclick="startQuiz('${quiz.id}')" class="px-4 py-2 gold-gradient text-white rounded-lg text-xs font-bold shadow hover:opacity-95 transition">
-                            ابدأ الاختبار <i class="fa-solid fa-arrow-left mr-1"></i>
-                        </button>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function startQuiz(quizId) {
-            const quiz = quizzes.find(q => q.id === quizId);
-            if (!quiz || !quiz.questions || quiz.questions.length === 0) {
-                showToast("عذراً، هذا الاختبار فارغ أو غير موجود", "error");
-                return;
-            }
-            activeQuiz = quiz;
-            currentQuestionIndex = 0;
-            userAnswersLog = [];
-
-            navigateTo('quiz');
-            loadQuestion();
-        }
-
-        function loadQuestion() {
-            if (!activeQuiz) return;
-            const q = activeQuiz.questions[currentQuestionIndex];
-            const total = activeQuiz.questions.length;
-
-            document.getElementById('active-quiz-title').textContent = activeQuiz.title;
-            document.getElementById('active-quiz-desc').textContent = activeQuiz.description;
-            document.getElementById('quiz-progress-text').textContent = `${currentQuestionIndex + 1} / ${total}`;
-            
-            const pct = ((currentQuestionIndex + 1) / total) * 100;
-            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
-
-            document.getElementById('question-category').textContent = activeQuiz.category;
-            document.getElementById('question-text').textContent = q.questionText;
-
-            // إخفاء التلميح والنتيجة المؤقتة
-            const hintBox = document.getElementById('ai-hint-box');
-            hintBox.classList.add('hidden');
-            document.getElementById('ai-hint-content').textContent = q.aiHint || "لا يوجد تلميح متاح لهذا السؤال.";
-
-            const feedbackPanel = document.getElementById('feedback-panel');
-            feedbackPanel.classList.add('hidden');
-
-            const optionsContainer = document.getElementById('options-container');
-            optionsContainer.innerHTML = '';
-
-            q.options.forEach((opt, idx) => {
-                const btn = document.createElement('button');
-                btn.className = "w-full text-right px-4 py-3 bg-slate-50 hover:bg-amber-50/50 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 transition flex items-center justify-between group";
-                btn.innerHTML = `
-                    <span><span class="inline-block w-6 h-6 rounded-full bg-slate-200 group-hover:bg-amber-200 text-slate-600 text-center text-xs leading-6 ml-3 font-bold">${String.fromCharCode(1571 + idx)}</span> ${opt.text}</span>
-                    <i class="fa-solid fa-chevron-left text-slate-300 group-hover:text-amber-600 text-xs"></i>
-                `;
-                btn.onclick = () => selectAnswer(idx);
-                optionsContainer.appendChild(btn);
-            });
-        }
-
-        function toggleAIHint() {
-            const hintBox = document.getElementById('ai-hint-box');
-            hintBox.classList.toggle('hidden');
-        }
-
-        function selectAnswer(optionIndex) {
-            const q = activeQuiz.questions[currentQuestionIndex];
-            const selectedOpt = q.options[optionIndex];
-            const isCorrect = selectedOpt.isCorrect;
-
-            userAnswersLog.push({
-                questionText: q.questionText,
-                selectedAnswer: selectedOpt.text,
-                correctAnswer: q.options.find(o => o.isCorrect).text,
-                isCorrect: isCorrect,
-                explanation: q.explanation
-            });
-
-            // تعطيل الأزرار بعد الاختيار
-            const buttons = document.querySelectorAll('#options-container button');
-            buttons.forEach((btn, idx) => {
-                btn.disabled = true;
-                if (q.options[idx].isCorrect) {
-                    btn.classList.remove('bg-slate-50', 'hover:bg-amber-50/50');
-                    btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
-                } else if (idx === optionIndex && !isCorrect) {
-                    btn.classList.remove('bg-slate-50', 'hover:bg-amber-50/50');
-                    btn.classList.add('bg-red-50', 'border-red-500', 'text-red-900');
-                }
-            });
-
-            // إظهار لوحة التغذية الراجعة
-            const feedbackPanel = document.getElementById('feedback-panel');
-            const feedbackStatus = document.getElementById('feedback-status');
-            const feedbackExp = document.getElementById('feedback-explanation');
-
-            feedbackPanel.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-red-50', 'border-red-200');
-            if (isCorrect) {
-                feedbackPanel.classList.add('bg-emerald-50', 'border-emerald-200');
-                feedbackStatus.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 ml-2 text-base"></i> إجابة صحيحة أحييت بها النحو!`;
-            } else {
-                feedbackPanel.classList.add('bg-red-50', 'border-red-200');
-                feedbackStatus.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-600 ml-2 text-base"></i> إجابة خاطئة. راجع القاعدة النحوية أدناه:`;
-            }
-            feedbackExp.textContent = q.explanation;
-        }
-
-        function nextQuestion() {
-            currentQuestionIndex++;
-            if (currentQuestionIndex < activeQuiz.questions.length) {
-                loadQuestion();
-            } else {
-                finishQuiz();
-            }
-        }
-
-        function finishQuiz() {
-            navigateTo('result');
-            const correctCount = userAnswersLog.filter(a => a.isCorrect).length;
-            const total = activeQuiz.questions.length;
-            const percentage = Math.round((correctCount / total) * 100);
-
-            document.getElementById('result-score').textContent = `${correctCount} / ${total}`;
-            document.getElementById('result-percentage').textContent = `${percentage}%`;
-
-            let gradeText = "ممتاز";
-            let gradeColor = "text-emerald-600";
-            if (percentage < 50) {
-                gradeText = "يحتاج إلى مراجعة";
-                gradeColor = "text-red-600";
-            } else if (percentage < 75) {
-                gradeText = "جيد جداً";
-                gradeColor = "text-amber-600";
-            }
-            const gradeEl = document.getElementById('result-grade');
-            gradeEl.textContent = gradeText;
-            gradeEl.className = `text-sm font-bold ${gradeColor} block mt-2`;
-
-            // عرض تفاصيل النتائج
-            const breakdownList = document.getElementById('results-breakdown-list');
-            breakdownList.innerHTML = '';
-            userAnswersLog.forEach((item, idx) => {
-                const div = document.createElement('div');
-                div.className = `p-3 rounded-lg border text-xs space-y-1 ${item.isCorrect ? 'bg-emerald-50/50 border-emerald-200' : 'bg-red-50/50 border-red-200'}`;
-                div.innerHTML = `
-                    <div class="font-bold text-slate-800">س${idx+1}: ${item.questionText}</div>
-                    <div class="flex flex-wrap gap-2 text-slate-600">
-                        <span>إجابتك: <strong class="${item.isCorrect ? 'text-emerald-700' : 'text-red-700'}">${item.selectedAnswer}</strong></span>
-                        ${!item.isCorrect ? `<span>| الإجابة الصحيحة: <strong class="text-emerald-700">${item.correctAnswer}</strong></span>` : ''}
-                    </div>
-                    <div class="text-slate-500 text-[11px] pt-1 border-t border-slate-200/60">الشرح: ${item.explanation}</div>
-                `;
-                breakdownList.appendChild(div);
-            });
-
-            // حفظ النتيجة في سجل الطالب
-            const resultRecord = {
-                studentName: currentStudent.name,
-                deviceId: currentStudent.deviceId,
-                quizTitle: activeQuiz.title,
-                score: `${correctCount} / ${total}`,
-                percentage: percentage,
-                date: new Date().toLocaleDateString('ar-EG'),
-                errorsCount: total - correctCount
-            };
-            studentResults.unshift(resultRecord);
-            saveAppData();
-        }
-
-        function confirmExitQuiz() {
-            if (confirm("هل أنت متأكد من رغبتك في الخروج؟ ستفقد تقدمك في هذا الاختبار.")) {
-                navigateTo('home');
-            }
-        }
-
-        // لوحة المعلم المصغرة
-        function openTeacherAuthModal() {
-            document.getElementById('modal-teacher-auth').classList.remove('hidden');
-        }
-
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.add('hidden');
-        }
-
-        function handleTeacherLogin(e) {
-            e.preventDefault();
-            const name = document.getElementById('auth-teacher-name').value.trim();
-            const pass = document.getElementById('auth-passcode').value.trim();
-
-            // باسورد الدخول الافتراضي للمعلم أو كاتو ومصطفى
-            if (pass === "1234" || pass === "nahwi2026" || name.includes("كاتو") || name.includes("مصطفى")) {
-                teacherSession = name;
-                closeModal('modal-teacher-auth');
-                document.getElementById('admin-teacher-name').textContent = name;
-                navigateTo('teacher');
-                showToast("مرحباً بك في لوحة المعلم", "success");
-            } else {
-                showToast("رمز المرور غير صحيح", "error");
-            }
-        }
-
-        function logoutTeacher() {
-            teacherSession = null;
-            navigateTo('home');
-            showToast("تم تسجيل خروج المعلم بنجاح", "info");
-        }
-
-        function switchTeacherTab(tab) {
-            const btnQuizzes = document.getElementById('tab-btn-quizzes');
-            const btnStudents = document.getElementById('tab-btn-students');
-            const tabQuizzes = document.getElementById('teacher-tab-quizzes');
-            const tabStudents = document.getElementById('teacher-tab-students');
-
-            if (tab === 'quizzes') {
-                btnQuizzes.className = "px-4 py-3 font-bold text-xs sm:text-sm border-b-2 border-amber-500 text-amber-600 flex items-center";
-                btnStudents.className = "px-4 py-3 font-bold text-xs sm:text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center";
-                tabQuizzes.classList.remove('hidden');
-                tabStudents.classList.add('hidden');
-                renderTeacherQuizzesList();
-            } else {
-                btnStudents.className = "px-4 py-3 font-bold text-xs sm:text-sm border-b-2 border-amber-500 text-amber-600 flex items-center";
-                btnQuizzes.className = "px-4 py-3 font-bold text-xs sm:text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center";
-                tabStudents.classList.remove('hidden');
-                tabQuizzes.classList.add('hidden');
-                renderTeacherStudentsTable();
-            }
-        }
-
-        function renderTeacherDashboard() {
-            document.getElementById('teacher-quiz-count').textContent = quizzes.length;
-            document.getElementById('teacher-student-count').textContent = studentResults.length;
-            renderTeacherQuizzesList();
-            renderTeacherStudentsTable();
-        }
-
-        function renderTeacherQuizzesList() {
-            const list = document.getElementById('teacher-quizzes-list');
-            list.innerHTML = '';
-
-            quizzes.forEach(quiz => {
-                const card = document.createElement('div');
-                card.className = "bg-white rounded-xl p-5 border border-slate-200 card-shadow space-y-3";
-                card.innerHTML = `
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <span class="px-2 py-0.5 bg-amber-50 text-amber-800 text-[10px] font-bold rounded">${quiz.category}</span>
-                            <h4 class="font-bold text-slate-800 text-sm font-quran mt-1">${quiz.title}</h4>
-                        </div>
-                        <span class="text-xs text-slate-400 font-mono">${quiz.questions.length} س</span>
-                    </div>
-                    <p class="text-xs text-slate-500 line-clamp-1">${quiz.description || ''}</p>
-                    <div class="border-t pt-3 flex flex-wrap gap-2 justify-between items-center text-xs">
-                        <button onclick="openQuizModalForEdit('${quiz.id}')" class="text-amber-600 hover:underline font-semibold"><i class="fa-solid fa-pen ml-1"></i> تعديل</button>
-                        <button onclick="shareQuizLink('${quiz.id}')" class="text-emerald-600 hover:underline font-semibold"><i class="fa-solid fa-share-nodes ml-1"></i> مشاركة</button>
-                        <button onclick="deleteQuiz('${quiz.id}')" class="text-red-600 hover:underline font-semibold"><i class="fa-solid fa-trash ml-1"></i> حذف</button>
-                    </div>
-                `;
-                list.appendChild(card);
-            });
-        }
-
-        function renderTeacherStudentsTable() {
-            const tbody = document.getElementById('student-results-tbody');
-            tbody.innerHTML = '';
-            document.getElementById('teacher-student-count').textContent = studentResults.length;
-
-            if (studentResults.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">لا توجد محاولات مسجلة للطلاب حتى الآن.</td></tr>`;
-                return;
-            }
-
-            studentResults.forEach(res => {
-                const tr = document.createElement('tr');
-                tr.className = "hover:bg-slate-50 border-b border-slate-100";
-                tr.innerHTML = `
-                    <td class="p-3 font-bold text-slate-800">${res.studentName}</td>
-                    <td class="p-3 text-slate-600">${res.quizTitle}</td>
-                    <td class="p-3 font-extrabold text-amber-600">${res.score} (${res.percentage}%)</td>
-                    <td class="p-3 font-mono text-slate-500">${res.deviceId}</td>
-                    <td class="p-3 text-slate-500">${res.date}</td>
-                    <td class="p-3 text-red-600 font-bold">${res.errorsCount} أخطاء</td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function deleteQuiz(quizId) {
-            if (confirm("هل أنت متأكد من حذف هذا الاختبار نهائياً؟")) {
-                quizzes = quizzes.filter(q => q.id !== quizId);
-                saveAppData();
-                renderTeacherDashboard();
-                showToast("تم حذف الاختبار بنجاح", "success");
-            }
-        }
-
-        function shareQuizLink(quizId) {
-            const link = generateShareableLink(quizId);
-            if (!link) {
-                showToast("تعذر إنشاء رابط المشاركة", "error");
-                return;
-            }
-            prompt("انسخ رابط الاختبار المباشر لمشاركته مع الطلاب:", link);
-            showToast("تم توليد رابط الاختبار بنجاح", "success");
-        }
-
-        function showStudentHistoryModal() {
-            const modal = document.getElementById('modal-student-history');
-            const content = document.getElementById('student-history-content');
-            modal.classList.remove('hidden');
-
-            const myResults = studentResults.filter(r => r.deviceId === currentStudent.deviceId);
-            content.innerHTML = '';
-
-            if (myResults.length === 0) {
-                content.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs">لم تقم بإتمام أي اختبارات بعد بهذا الجهاز (${currentStudent.deviceId}).</div>`;
-                return;
-            }
-
-            myResults.forEach(res => {
-                const div = document.createElement('div');
-                div.className = "p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1 text-xs";
-                div.innerHTML = `
-                    <div class="flex justify-between items-center font-bold text-slate-800">
-                        <span>${res.quizTitle}</span>
-                        <span class="text-amber-600">${res.score} (${res.percentage}%)</span>
-                    </div>
-                    <div class="text-slate-500 flex justify-between">
-                        <span>التاريخ: ${res.date}</span>
-                        <span class="text-red-500 font-semibold">الأخطاء: ${res.errorsCount}</span>
-                    </div>
-                `;
-                content.appendChild(div);
-            });
-        }
-
-        function clearAllStudentRecords() {
-            if (confirm("هل أنت متأكد من مسح كافة سجلات أداء الطلاب؟")) {
-                studentResults = [];
-                saveAppData();
-                renderTeacherStudentsTable();
-                showToast("تم مسح كافة سجلات الطلاب بنجاح", "success");
-            }
-        }
-
-        function openQuizModal() {
-            document.getElementById('quiz-editor-modal-title').textContent = "إنشاء اختبار جديد";
-            document.getElementById('editor-quiz-id').value = '';
-            document.getElementById('editor-quiz-title').value = '';
-            document.getElementById('editor-quiz-desc').value = '';
-            document.getElementById('editor-questions-container').innerHTML = '';
-            addQuestionEditorBlock();
-            document.getElementById('modal-quiz-editor').classList.remove('hidden');
-        }
-
-        function openQuizModalForEdit(quizId) {
-            const quiz = quizzes.find(q => q.id === quizId);
-            if (!quiz) return;
-
-            document.getElementById('quiz-editor-modal-title').textContent = "تعديل الاختبار";
-            document.getElementById('editor-quiz-id').value = quiz.id;
-            document.getElementById('editor-quiz-title').value = quiz.title;
-            document.getElementById('editor-quiz-category').value = quiz.category;
-            document.getElementById('editor-quiz-desc').value = quiz.description || '';
-
-            const container = document.getElementById('editor-questions-container');
-            container.innerHTML = '';
-
-            quiz.questions.forEach((q, idx) => {
-                addQuestionEditorBlock(q, idx);
-            });
-
-            document.getElementById('modal-quiz-editor').classList.remove('hidden');
-        }
-
-        function addQuestionEditorBlock(qData = null, index = null) {
-            const container = document.getElementById('editor-questions-container');
-            const qId = qData ? qData.id : 'q_' + Math.random().toString(36).substring(2, 7);
-            const block = document.createElement('div');
-            block.className = "p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3 question-editor-block";
-            block.dataset.qid = qId;
-
-            block.innerHTML = `
-                <div class="flex justify-between items-center">
-                    <span class="font-bold text-slate-700 text-xs">السؤال</span>
-                    <button type="button" onclick="this.closest('.question-editor-block').remove()" class="text-red-500 hover:text-red-700 text-xs"><i class="fa-solid fa-trash"></i> حذف السؤال</button>
-                </div>
-                <div>
-                    <input type="text" placeholder="نص السؤال..." class="q-text-input w-full px-3 py-2 border rounded-lg text-xs outline-none" value="${qData ? qData.questionText : ''}">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <input type="text" placeholder="تلميح الذكاء الاصطناعي (AI Hint)..." class="q-hint-input w-full px-3 py-2 border rounded-lg text-xs outline-none bg-amber-50/40" value="${qData ? (qData.aiHint || '') : ''}">
-                    <input type="text" placeholder="شرح الإجابة المفصل..." class="q-exp-input w-full px-3 py-2 border rounded-lg text-xs outline-none bg-emerald-50/40" value="${qData ? (qData.explanation || '') : ''}">
-                </div>
-                <div class="space-y-2 pt-2 border-t border-slate-200">
-                    <span class="text-[11px] font-bold text-slate-500 block">الخيارات (اختر الإجابة الصحيحة):</span>
-                    <div class="space-y-2 options-block">
-                        ${[0, 1, 2, 3].map(i => {
-                            const opt = qData && qData.options && qData.options[i] ? qData.options[i] : { text: '', isCorrect: i === 0 };
-                            return `
-                                <div class="flex items-center space-x-2 space-x-reverse option-row">
-                                    <input type="radio" name="correct_${qId}" class="correct-radio accent-amber-600" ${opt.isCorrect ? 'checked' : ''}>
-                                    <input type="text" placeholder="الخيار ${i+1}" class="opt-text-input flex-grow px-3 py-1.5 border rounded-lg text-xs outline-none" value="${opt.text}">
-                                </div>
-                            `;
-                        }).join('')}
-                    </div>
-                </div>
-            `;
-            container.appendChild(block);
-        }
-
-        function saveQuizFromEditor() {
-            const quizId = document.getElementById('editor-quiz-id').value || ('quiz-' + Math.random().toString(36).substring(2, 8));
-            const title = document.getElementById('editor-quiz-title').value.trim();
-            const category = document.getElementById('editor-quiz-category').value;
-            const description = document.getElementById('editor-quiz-desc').value.trim();
-
-            if (!title) {
-                showToast("يرجى إدخال عنوان الاختبار", "error");
-                return;
-            }
-
-            const qBlocks = document.querySelectorAll('.question-editor-block');
-            if (qBlocks.length === 0) {
-                showToast("يجب إضافة سؤال واحد على الأقل", "error");
-                return;
-            }
-
-            const questions = [];
-            let isValid = true;
-
-            qBlocks.forEach((block, idx) => {
-                const qText = block.querySelector('.q-text-input').value.trim();
-                const aiHint = block.querySelector('.q-hint-input').value.trim();
-                const explanation = block.querySelector('.q-exp-input').value.trim();
-
-                if (!qText) {
-                    isValid = false;
-                }
-
-                const optRows = block.querySelectorAll('.option-row');
-                const options = [];
-                optRows.forEach(row => {
-                    const optText = row.querySelector('.opt-text-input').value.trim();
-                    const isCorrect = row.querySelector('.correct-radio').checked;
-                    if (optText) {
-                        options.push({ text: optText, isCorrect: isCorrect });
-                    }
-                });
-
-                if (options.length < 2) {
-                    isValid = false;
-                }
-
-                questions.push({
-                    id: 'q_' + (idx + 1),
-                    questionText: qText,
-                    aiHint: aiHint,
-                    explanation: explanation,
-                    options: options
-                });
-            });
-
-            if (!isValid) {
-                showToast("تأكد من إكمال نصوص الأسئلة وخيارين صالحين على الأقل لكل سؤال", "error");
-                return;
-            }
-
-            const newQuizObj = {
-                id: quizId,
-                title: title,
-                category: category,
-                description: description,
-                createdBy: teacherSession || "كاتو ومصطفى الجوهري",
-                createdAt: new Date().toISOString().split('T')[0],
-                questions: questions
-            };
-
-            const existingIndex = quizzes.findIndex(q => q.id === quizId);
-            if (existingIndex >= 0) {
-                quizzes[existingIndex] = newQuizObj;
-            } else {
-                quizzes.unshift(newQuizObj);
-            }
-
-            saveAppData();
-            closeModal('modal-quiz-editor');
-            renderTeacherDashboard();
-            showToast("تم حفظ الاختبار بنجاح", "success");
-        }
-
-        function showToast(message, type = "info") {
-            const toast = document.getElementById('toast');
-            const msgEl = document.getElementById('toast-message');
-            const iconEl = document.getElementById('toast-icon');
-
-            msgEl.textContent = message;
-            toast.classList.remove('hidden');
-
-            if (type === "success") {
-                iconEl.className = "fa-solid fa-circle-check text-emerald-400";
-            } else if (type === "error") {
-                iconEl.className = "fa-solid fa-circle-exclamation text-red-400";
-            } else {
-                iconEl.className = "fa-solid fa-circle-info text-amber-400";
-            }
-
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3000);
-        }
-    </script>
-</body>
-</html>
+  </div>
+
+  <!-- Toast / Inline Notification Banner (No alert() used anywhere) -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900/95 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-bold shadow-2xl backdrop-blur-md">
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. بيانات الأسئلة الكاملة من ملف "النحو والصرف النظري.pdf"
+    // =========================================================================
+    const MCQ_QUESTIONS = [
+      {
+        id: 'mcq-1',
+        num: 1,
+        section: 'mcq',
+        topic: 'علامات الفعل والحروف',
+        question: 'إلحاق تاء التأنيث الساكنة بالحرفين (رُبَّ) و(ثُمَّ) في قول بعض العرب (رُبَّت) و(ثُمَّت) يُعدّ:',
+        options: [
+          'علامةً على أن الحرفين مبنيان على السكون',
+          'لتأنيث اللفظ فقط، وهو نادر في كلامهم',
+          'دليلًا على أنهما اسما فعل أمر',
+          'لبيان أن الفعل الماضي يقبل تاء التأنيث'
+        ],
+        correctIndex: 1,
+        explanation: 'نصّ المقرر في التمهيد على أن قول بعض العرب (رُبَّت) و(ثُمَّت) باتصال التاء الساكنة بالحرفين (رُبَّ) و(ثُمَّ) إنما هو لتأنيث اللفظ فقط، وهو نادر في كلامهم.'
+      },
+      {
+        id: 'mcq-2',
+        num: 2,
+        section: 'mcq',
+        topic: 'أقسام الفعل واسم الفعل',
+        question: 'الكلمة التي تدل على طلب الفعل بعد زمن التكلم ولا تقبل ياء المخاطبة ولا نون التوكيد تُسمَّى:',
+        options: [
+          'فعل أمر مبني على السكون',
+          'فعلًا مضارعًا مؤكدًا وجوبًا',
+          'اسم فعل أمر، نحو: (صه) و(مه)',
+          'فعلًا ماضيًا مقدرًا'
+        ],
+        correctIndex: 2,
+        explanation: 'إذا دلّت الكلمة على طلب فعل شيء بعد زمن التكلم ولم تقبل ياء المخاطبة ولا نون التوكيد سُمّيت «اسم فعل أمر»، نحو: (صه) و(مه).'
+      },
+      {
+        id: 'mcq-3',
+        num: 3,
+        section: 'mcq',
+        topic: 'مضارعة الفعل المضارع للاسم',
+        question: 'وجه شبه الفعل المضارع بالاسم الذي هو اسم الفاعل في «الجريان على نفس الحركة والسكون» يتضح في:',
+        options: [
+          'دلالة كليهما على الزمان الماضي',
+          'تشابه (يَعْلَمُ) و(عَالِمُ) في توالي الحركة والسكون',
+          'دخول لام الجحود عليهما',
+          'بنائهما على الفتح دائمًا'
+        ],
+        correctIndex: 1,
+        explanation: 'أوضح المقرر أن الفعل المضارع واسم الفاعل يتشابهان في توالي الحركة والسكون؛ فإن (يَعْلَمُ) مثل (عَالِمُ) في الحركة والسكون (حركة، حركة، سكون، حركة).'
+      },
+      {
+        id: 'mcq-4',
+        num: 4,
+        section: 'mcq',
+        topic: 'أحرف المضارعة واللهجات',
+        question: 'تُكسر أحرف المضارعة في لهجة «التلتلة» عند قبيلة:',
+        options: [
+          'تميم',
+          'قريش',
+          'هراء (كما ورد في الملف)',
+          'كنانة'
+        ],
+        correctIndex: 2,
+        explanation: 'ورد في المقرر التنبيه على لهجة «التلتلة» بقبيلة «هراء» حيث يُكسر فيها حرف المضارعة.'
+      },
+      {
+        id: 'mcq-5',
+        num: 5,
+        section: 'mcq',
+        topic: 'حذف حرف المضارعة',
+        question: 'عند حذف حرف التاء في مثل قوله تعالى: (تنزَّلُ الملائكة) — والأصل (تتنزَّلُ) — ذهب فريق من النحاة إلى أن المحذوفة هي التاء الثانية لأن:',
+        options: [
+          'الأولى زائدة على الماضي',
+          'التكرار حدث بالثانية، والأولى جاءت لمعنى (الدلالة على المضارع) فهي أولى بالبقاء',
+          'التاء الثانية علامة تأنيث أصلية',
+          'الفعل رباعي وليس خماسيًا'
+        ],
+        correctIndex: 1,
+        explanation: 'ذكر المقرر رأيين في التاء المحذوفة: فريق يرى أن الأولى حُذفت لزيادتها على الماضي، وفريق يرى أن الثانية حُذفت لأن التكرار حدث بها ولأن الأولى جاءت لمعنى (الدلالة على المضارع) فما جاء لمعنى أولى بالبقاء.'
+      },
+      {
+        id: 'mcq-6',
+        num: 6,
+        section: 'mcq',
+        topic: 'دلالة الفعل المضارع',
+        question: 'يتجرد الفعل المضارع للدلالة على «الحال وحده» إذا دخلت عليه:',
+        options: [
+          'السين أو سوف',
+          'لن',
+          'لام التوكيد، نحو: (إنّي ليحزنني...) أو (ما) النافية',
+          'إن الشرطية'
+        ],
+        correctIndex: 2,
+        explanation: 'يتجرد المضارع للحال وحده إذا دخلت عليه لام التوكيد نحو: (إنّي ليحزنني...)، أو (ما) النافية نحو: (وما تدري بأي أرض تموت...)، أو جاء معه ظرف دال على الحال.'
+      },
+      {
+        id: 'mcq-7',
+        num: 7,
+        section: 'mcq',
+        topic: 'بناء الأفعال وإعرابها',
+        question: 'الأصل في الأفعال عند جمهور النحاة هو:',
+        options: [
+          'الإعراب، والفرع البناء',
+          'البناء، والفرع الإعراب',
+          'البناء على الكسر',
+          'الإعراب بالحركات المقدرة دائمًا'
+        ],
+        correctIndex: 1,
+        explanation: 'نصّ المقرر على أن الأصل في الأفعال هو البناء، والأصل في الأسماء هو الإعراب، وهو مذهب جمهور النحاة.'
+      },
+      {
+        id: 'mcq-8',
+        num: 8,
+        section: 'mcq',
+        topic: 'بناء الفعل المضارع',
+        question: 'في مثل قوله تعالى: (لا تتبعان) و(فإما ترين من البشر)، يُعدّ الفعل المضارع في (لا تتبعان) و(فإما ترين):',
+        options: [
+          'مبنيًا على الفتح لاتصاله بنون التوكيد المباشرة',
+          'معربًا؛ لأن نون التوكيد فيه غير مباشرة',
+          'مبنيًا على السكون لاتصاله بنون النسوة',
+          'مجزومًا بحذف النون لأنه من الأفعال الخمسة'
+        ],
+        correctIndex: 1,
+        explanation: 'جاء في الملحوظة أن نون التوكيد غير المباشرة لا يُبنى معها الفعل المضارع؛ إذ يفصل بين الفعل ونون التوكيد ضمير محذوف أو ملفوظ (كألف الاثنين أو واو الجماعة أو ياء المخاطبة المحذوفة).'
+      },
+      {
+        id: 'mcq-9',
+        num: 9,
+        section: 'mcq',
+        topic: 'نون التوكيد والوقف',
+        question: 'ورود (لنسفعًا) و(ليكونًا) في رسم المصحف بالألف بدلًا من النون الساكنة في بعض المواضع يُعزى إلى:',
+        options: [
+          'إعمال نون التوكيد الخفيفة عمل الثقيلة',
+          'مراعاة الوقف',
+          'قلب نون النسوة ألفًا',
+          'حذف حرف العلة لالتقاء الساكنين'
+        ],
+        correctIndex: 1,
+        explanation: 'نبه المقرر إلى أن مجيء (لنسفعًا) و(ليكونًا) ونحوها بالألف إنما هو مراعاة للوقف؛ لأن الوقف على النون الخفيفة المفتوح ما قبلها يكون بالألف.'
+      },
+      {
+        id: 'mcq-10',
+        num: 10,
+        section: 'mcq',
+        topic: 'توكيد الأفعال بالنون',
+        question: 'يُمتنع توكيد الفعل المضارع بالنون إذا:',
+        options: [
+          'وقع في جواب قسم مثبت متصل باللام دالّ على الاستقبال',
+          'وقع بعد (إمّا) الشرطية',
+          'وقع بعد طلب محض',
+          'كان منفيًا، أو دالًّا على الحال، أو مفصولًا عن اللام'
+        ],
+        correctIndex: 3,
+        explanation: 'يمتنع توكيد الفعل المضارع إذا فقد شرطًا أو أكثر من شروط الوجوب الأربعة، ومن ذلك: أن يكون منفيًا، أو دالًّا على الحال، أو مفصولًا عن اللام.'
+      },
+      {
+        id: 'mcq-11',
+        num: 11,
+        section: 'mcq',
+        topic: 'حالات التوكيد الجائز',
+        question: 'يُعدّ توكيد الفعل المضارع بالنون «قليلًا» إذا وقع بعد:',
+        options: [
+          'الاستفهام',
+          'لا الناهية',
+          'لا النافية؛ لأنها تشبه لا الناهية في صورتها (لفظها)',
+          'لام الأمر'
+        ],
+        correctIndex: 2,
+        explanation: 'ذكر المقرر أن التوكيد الجائز يقلّ بعد (لا) النافية؛ لأنها تشبه (لا) الناهية في صورتها أي لفظها، نحو: (واتقوا فتنة لا تصيبن الذين ظلموا منكم خاصة).'
+      },
+      {
+        id: 'mcq-12',
+        num: 12,
+        section: 'mcq',
+        topic: 'توكيد المضارع المسند لألف الاثنين',
+        question: 'عند توكيد الفعل المضارع المسند إلى «ألف الإثنين» بالنون الثقيلة (مثل: يفتحان + أنَّ):',
+        options: [
+          'تُحذف ألف الإثنين لالتقاء الساكنين',
+          'يُؤكَّد بالنون الخفيفة جوازًا',
+          'تُحذف نون الرفع لكراهة توالي الأمثال، وتُكسر نون التوكيد لوقوعها بعد الألف الساكنة',
+          'يُبنى الفعل على السكون'
+        ],
+        correctIndex: 2,
+        explanation: 'يُؤكَّد المسند لألف الإثنين بالنون الثقيلة فقط، فتُحذف نون الرفع لكراهة توالي الأمثال، وتبقى الألف وتُكسر نون التوكيد لوقوعها بعد الألف الساكنة.'
+      },
+      {
+        id: 'mcq-13',
+        num: 13,
+        section: 'mcq',
+        topic: 'توكيد المعتل بالواو أو الياء',
+        question: 'عند توكيد الفعل المعتل الآخر بالواو أو الياء (مثل: يدعو، يقضي) المسند إلى «واو الجماعة» أو «ياء المخاطبة» بالنون:',
+        options: [
+          'تبقى واو الجماعة أو ياء المخاطبة وتُحذف نون التوكيد',
+          'تُحذف واو الجماعة وتبقى الضمة دليلًا عليها، وتُحذف الياء وتبقى الكسرة دليلًا عليها',
+          'تُقلب الواو واليا
